@@ -13,6 +13,6 @@ export default async function(req){
  const rows=blocks.flatMap(b=>Array.isArray(b)?b:[]).filter(o=>o.time*1000>=start&&o.time*1000<end).sort((a,b)=>a.time-b.time||a.p-b.p);
  const earliest=listing.blobs.map(b=>Date.parse(b.key.slice(4)+'T00:00:00Z')).filter(Number.isFinite).sort((a,b)=>a-b)[0];
  const done=!Number.isFinite(earliest)||start<=earliest;
- return Response.json({source:'Skudsvik',rows,status,nextBefore:done?null:new Date(start).toISOString(),done},{headers:{'Cache-Control':'public, max-age=120','Netlify-CDN-Cache-Control':'public, s-maxage=120'}});
+ return Response.json({source:'Skudsvik',rows,status,nextBefore:done?null:new Date(start).toISOString(),done},{headers:{'Cache-Control':'public, max-age=120','Netlify-CDN-Cache-Control':'public, s-maxage=120','Netlify-Vary':'query=days|before'}});
  }catch(e){console.error('history API',e);return Response.json({error:'Arkivet kunne ikke leses'},{status:503})}
 }

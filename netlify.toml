@@ -1,6 +1,6 @@
 [build]
-  publish = "."
-  command = "npm test"
+  publish = "dist"
+  command = "npm test && mkdir -p dist && cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png dist/"
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
