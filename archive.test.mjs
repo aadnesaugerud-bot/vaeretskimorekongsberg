@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {decodeStation,parseEvent,mergeRows} from './netlify/lib/skudsvik.mjs';
+const now=1800000000;const raw={stationId:'Bunn',dateTime:now,usUnits:1,outTemp:32,outHumidity:80,dayRain:0.1,windSpeed:12};
+test('US units and exclusion of wind',()=>{const o=decodeStation(JSON.stringify(raw),'Bunn',now);assert.equal(o.t,0);assert.equal(o.rh,80);assert.equal(o.dayRain,2.54);assert.equal(o.ws,undefined)});
+test('reject stale, wrong station, missing or invalid units',()=>{for(const r of [{...raw,dateTime:now-901},{...raw,stationId:'Unknown'},{...raw,usUnits:99},{...raw,outTemp:null,outHumidity:null}])assert.equal(decodeStation(JSON.stringify(r),'',now),null);assert.equal(decodeStation(JSON.stringify(raw),'Topp',now),null)});
+test('parse SSE and deduplicate',()=>{const o=parseEvent('id: Bunn\r\ndata: '+JSON.stringify(raw),now);assert.equal(o.p,0);assert.equal(mergeRows([o],[o]).added,0);assert.equal(mergeRows([],[o,o]).rows.length,1)});
