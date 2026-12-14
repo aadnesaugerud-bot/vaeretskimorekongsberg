@@ -1,12 +1,12 @@
 {
   "name": "skivaer-kongsberg",
-  "version": "8.6.1",
+  "version": "8.7.0",
   "private": true,
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
-    "test": "node --test archive.test.mjs forecast-archive.test.mjs forecast-skill.test.mjs"
+    "test": "node --test archive.test.mjs forecast-archive.test.mjs forecast-skill.test.mjs model-learning.test.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.13"
