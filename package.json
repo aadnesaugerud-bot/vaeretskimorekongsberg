@@ -6,7 +6,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "test": "node --test archive.test.mjs"
+    "test": "node --test archive.test.mjs forecast-archive.test.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.13"
