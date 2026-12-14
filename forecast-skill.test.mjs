@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {matchHour,summarize} from './netlify/lib/forecast-skill.mjs';
+const target=1800000000,obs=[{p:0,time:target,t:0,rh:80},{p:2,time:target+120,t:4,rh:90}];
+const snap=(lead,source='metno_nordic',t=2)=>({archived:target*1000-lead*3600000,sources:{[source]:{rows:[{p:0,time:target,t,rh:82},{p:1,time:target,t:4}]}}});
+test('match actual time, only measured sites and closest lead',()=>{const r=matchHour(target,obs,[snap(24.2),snap(24.1,'metno_nordic',3),snap(23.1),snap(-1)]);assert.equal(r.length,2);assert.equal(r.find(x=>x.metric==='t').error,3);assert.ok(r.every(x=>x.p===0&&x.lead===24))});
+test('no invented values or late forecasts',()=>{assert.equal(matchHour(target,[],[snap(24)]).length,0);assert.equal(matchHour(target,obs,[snap(0)]).length,0);assert.equal(matchHour(target,[{p:0,time:target+601,t:0}],[snap(24)]).length,0)});
+test('common sample comparison and duplicate protection',()=>{const rows=matchHour(target,obs,[snap(24),snap(24,'yr_met',-1)]);const g=summarize([...rows,...rows])['0:t:24'];assert.equal(g.commonN,1);assert.equal(g.common.metno_nordic.mae,2);assert.equal(g.common.yr_met.bias,-1);assert.equal(g.individual.gfs_seamless.n,0);assert.equal(g.individual.gfs_seamless.mae,null)});
