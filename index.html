@@ -123,7 +123,8 @@ function renderCenteredTrend(){
  const showMeasured=['t','rh','wb'].includes(met),sourcePoints=current?.points||points;
  const modelValue=(o,p)=>met==='wb'?wet(o.t,o.rh,p.elev):o[met];
  const esc=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
- for(let i=0;i<sourcePoints.length;i++){
+ const trendPoints=[0,2].filter(i=>sourcePoints[i]);
+ for(const i of trendPoints){
  const pt=sourcePoints[i],name=pointName(pt.name),c=colors[i];
  const measured=showMeasured&&stationMapped(i);
  if(measured){let a=[...rows.values()].filter(o=>o.p===i).map(o=>({t:o.time,v:convert(met,modelValue(o,defaultPoints[i]))})).filter(o=>finite(o.v)).sort((a,b)=>a.t-b.t);series.push({name,c,kind:'measured',a,gap:1200})}
@@ -131,7 +132,7 @@ function renderCenteredTrend(){
  const a=[];for(let t=Math.ceil(now/3600)*3600;t<=end;t+=3600){const v=convert(met,blend(current,i,t)?.[met]);if(finite(v))a.push({t,v})}series.push({name,c,kind:'future',a,gap:3700});
  }
  const legend=$('legend'),host=$('chart'),info=$('trendInfo');
- legend.innerHTML=sourcePoints.map((p,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+esc(pointName(p.name))+'</span>').join('');
+ legend.innerHTML=trendPoints.map(i=>{const p=sourcePoints[i];return '<span><i class="dot" style="background:'+colors[i]+'"></i>'+esc(pointName(p.name))+'</span>'}).join('');
  const values=series.flatMap(s=>s.a.map(o=>o.v));let lo=values.length?Math.floor(Math.min(...values)-1):0,hi=values.length?Math.ceil(Math.max(...values)+1):1;if(hi<=lo)hi=lo+1;
  const x=t=>48+(t-start)*588/(end-start),y=v=>24+136*(hi-v)/(hi-lo);
  let svg='<rect x="'+x(now)+'" y="24" width="'+(636-x(now))+'" height="136" fill="var(--curve-1)" opacity=".07"/>';
