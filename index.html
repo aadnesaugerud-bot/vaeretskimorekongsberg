@@ -57,6 +57,83 @@ nav button{width:min(20%,150px);min-width:0;font-size:clamp(9px,2.6vw,11px);padd
 html.hideWet #cards .metric.wet,html.hideRh #cards .metric-rh,html.hideGust #cards .metric-gust,html.hideDir .wind-arrow,html.hideSpread #spread{display:none!important}#status[hidden]{display:none!important}#settings .setting-row input[type=number]{max-width:85px}#settings .setting-row span{min-width:0;overflow-wrap:anywhere}#cards [hidden]{display:none!important}
 html.hideWet #forecastTable:not(.long-forecast) tr>th:nth-child(8),html.hideWet #forecastTable:not(.long-forecast) tr:has(>td:nth-child(8))>td:nth-child(8),html.hideWet #compareTable tr>th:nth-child(8),html.hideWet #compareTable tr:has(>td:nth-child(8))>td:nth-child(8),html.hideRh #forecastTable:not(.long-forecast) tr>th:nth-child(7),html.hideRh #forecastTable:not(.long-forecast) tr:has(>td:nth-child(7))>td:nth-child(7),html.hideRh #compareTable tr>th:nth-child(7),html.hideRh #compareTable tr:has(>td:nth-child(7))>td:nth-child(7),html.hideRh #forecastTable.long-forecast tr>th:nth-child(4),html.hideRh #forecastTable.long-forecast tr:has(>td:nth-child(4))>td:nth-child(4),html.hideGust #forecastTable:not(.long-forecast) tr>th:nth-child(6),html.hideGust #forecastTable:not(.long-forecast) tr:has(>td:nth-child(6))>td:nth-child(6),html.hideGust #compareTable tr>th:nth-child(6),html.hideGust #compareTable tr:has(>td:nth-child(6))>td:nth-child(6){display:none!important}
 html.hideColors .range-track i{background:var(--muted)!important}html.hideColors .temp-negative,html.hideColors .temp-positive{color:inherit!important}
+
+/* Fnugg visual refresh: inspired by Skimore's rounded ice-blue and navy UI.
+   Presentation only. No forecasting, data collection or control changes. */
+:root{
+ --bg:#F7FAFA;--panel:#FFFFFF;--line:#C7DDE0;--text:#1E2840;--muted:#4B5F6D;
+ --ice:#D4E9ED;--soft:#E6F2F3;--hero-end:#D4E9ED;--control:#E6F2F3;
+ --control-line:#C7DDE0;--selected-bg:#202842;--selected-text:#FFFFFF;
+ --brand:#202842;--nav-bg:#FFFFFFF7;--fnugg-tile:#D4E9ED;--fnugg-secondary:#B1D4D8;
+ --fnugg-shadow:0 3px 16px rgba(32,40,66,.045)
+}
+:root[data-theme="dark"]{
+ --fnugg-tile:#253E4B;--fnugg-secondary:#304A59;--fnugg-shadow:none;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;line-height:1.42}
+main{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:124px}
+main>header{position:relative;background:var(--fnugg-tile);border-radius:28px;padding:23px 24px;min-height:124px;margin-bottom:24px;align-items:flex-end;gap:12px;overflow:hidden}
+main>header>div{min-width:0}
+.eyebrow{font-size:11px;letter-spacing:1.65px;font-weight:800;margin-bottom:10px;color:var(--brand)}
+h1{font-size:clamp(38px,6vw,52px);font-weight:650;letter-spacing:-.055em;line-height:1.04}
+h2{font-size:23px;font-weight:650;letter-spacing:-.035em}
+h3{font-size:17px;font-weight:650;letter-spacing:-.018em}
+#refresh{flex:none;border:0;border-radius:100px;padding:11px 17px;background:var(--panel);color:var(--text);font-weight:650;font-size:13px}
+.page>h2{margin:4px 5px 14px}#home>.row{padding:0 5px;margin-bottom:12px}
+.panel{border:1px solid var(--line);border-radius:24px;padding:18px;margin:12px 0;box-shadow:var(--fnugg-shadow)}
+#cards{gap:12px}
+#cards .hero{background:var(--fnugg-tile);border-color:transparent;border-radius:26px;padding:18px;box-shadow:none}
+#cards .hero:nth-child(2){background:var(--fnugg-secondary)}
+#cards .hero h3{font-size:19px;letter-spacing:-.035em}
+#cards .hero .temp{font-weight:640;font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+#cards .metric{border-top:1px solid var(--line);padding-top:8px}
+#cards .metric b{font-size:17px;letter-spacing:-.025em;font-weight:650;font-variant-numeric:tabular-nums}
+#cards .metric small{font-size:11px}
+button,select,input{border-radius:15px}
+button:not([role="switch"]){font-weight:600}
+.primary,.forecast-tabs button[aria-pressed=true],.archive-controls button[aria-pressed=true]{background:var(--selected-bg);color:var(--selected-text);border-color:transparent}
+.forecast-tabs{border:0;border-radius:100px;padding:5px;gap:4px;background:var(--fnugg-tile);margin:18px 0 16px}
+.forecast-tabs button{border-radius:100px;padding:11px 6px}
+#trendPanel>.row{margin-bottom:12px}
+#trendPanel select,#hourPoint{border-radius:100px;font-size:13px;padding:9px 12px}
+#trendPanel .legend{justify-content:center;padding-top:5px}
+#trendPanel .chart{padding:6px 0}
+.day-separator td,.daily-summary td{background:var(--fnugg-tile)!important}
+.archive-kpi,.archive-station{background:var(--soft);border:0;border-radius:19px;padding:12px}
+.archive-controls button{border-radius:100px}
+.settings-list{padding:6px 19px 12px}
+.settings-list h3{font-size:14px;color:var(--brand)}
+details.option{padding:17px 19px}
+.option>summary{font-size:15px;gap:10px}
+.source-links a,.camera-actions button{border-radius:100px}
+.camera-player{border-radius:18px}
+nav{bottom:0;left:0;right:0;gap:3px;padding:8px 10px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--nav-bg);box-shadow:0 -4px 24px rgba(32,40,66,.04)}
+nav button{width:min(20%,146px);border-radius:17px;font-weight:550;padding:8px 2px;min-height:51px}
+nav button[aria-current=true]{background:var(--fnugg-tile);color:var(--brand);font-weight:750;border-radius:17px}
+nav button svg{margin-bottom:5px;stroke-width:1.65}
+@media(max-width:700px){
+ main{padding-left:12px;padding-right:12px}
+ main>header{min-height:116px;padding:20px 17px;border-radius:25px;margin-bottom:19px}
+ #refresh{padding:10px 13px}
+ .eyebrow{letter-spacing:1.2px;font-size:10px}
+ h2{font-size:21px}
+ .panel{padding:13px;border-radius:22px}
+ #cards .hero{padding:15px;border-radius:23px}
+ #cards .hero .metrics{gap:7px}
+ #cards .metric b{font-size:15px}
+ #cards .hero .temp{font-size:35px}
+ #trendPanel .row{gap:6px}
+ #trendPanel select{font-size:12px;padding:8px 9px}
+ .archive-kpi,.archive-station{padding:9px}
+ .settings-list{padding:6px 15px 12px}
+ details.option{padding:15px}
+}
+@media(max-width:350px){
+ main>header{padding:16px 12px}
+ #refresh{padding:9px 10px;font-size:12px}
+ #cards .hero .temp{font-size:32px}
+}
+
 </style><link rel="apple-touch-icon" href="./icon-192.png"/><link rel="manifest" href="./manifest.webmanifest"/></head><body><main><header><div><div class="eyebrow">SKIMORE KONGSBERG</div><h1>Fnugg</h1></div><button class="primary" id="refresh">↻ Oppdater</button></header><div aria-live="polite" class="status" id="status" role="status">Henter værmodeller …</div><div class="panel warn" hidden="" id="alertBar" role="status"></div>
 <section class="page" id="home"><div class="row"><h2 style="margin:0;flex:1">Lokalt varsel</h2></div><div class="grid" id="cards"></div><p class="muted" id="homeStationStatus" role="status"></p><div class="forecast-tabs" role="group" aria-label="Varselperiode"><button data-period="hour" aria-pressed="true" id="tabHour">Time for time</button><button data-period="10" aria-pressed="false" id="tab10">10 dager</button><button data-period="30" aria-pressed="false" id="tab30">30 dager</button></div><div class="panel" id="trendPanel"><div class="row"><h2 style="flex:1">Værutvikling</h2><select id="metric"><option value="t">Temperatur</option><option value="wb">Wet bulb</option><option value="rh">Luftfuktighet</option><option value="ws">Vind</option><option value="gust">Vindkast</option></select><select id="range"><option value="center">−12 t / +12 t</option><option value="24">24 t fremover</option><option value="48">48 t</option><option value="72">72 t</option><option value="168">7 døgn</option></select></div><div class="chart" id="chart"></div><div class="legend" id="legend"></div><p id="trendInfo" class="muted" style="font-size:12px" role="status"></p></div><div class="panel"><div class="row"><h2 style="flex:1" id="forecastTitle">Time for time</h2><select aria-label="Værpunkt" id="hourPoint"></select></div><p class="muted" id="forecastNote" hidden></p><div id="dayControls" hidden><button type="button" id="expandDays">Vis alle timer</button><button type="button" id="collapseDays">Skjul alle timer</button></div><div class="scroll"><table id="forecastTable"><thead id="forecastHead"></thead><tbody id="hourRows"></tbody></table></div></div></section>
 <section class="page" hidden="" id="compare"><h2>Sammenlign værmeldinger</h2><div class="panel"><div class="formgrid"><label>Værpunkt<select id="cmpPoint"></select></label><label>Gyldig time<select id="cmpTime"></select></label><label>Varsel hentet<select id="snapshot"></select></label></div><div class="scroll"><table id="compareTable" class="responsive-forecast"><thead><tr><th>Kilde</th><th>Vær</th><th>Temp °C</th><th>Nedbør mm</th><th>Vind m/s</th><th>Kast m/s</th><th>Fukt %</th><th>Wet bulb °C</th></tr></thead><tbody id="cmpRows"></tbody></table></div><p class="muted" id="spread"></p><p class="muted" id="yrStatus" role="status"></p></div><div class="panel"><h2>Modellkurver</h2><div class="row"><select id="cmpMetric"><option value="t">Temperatur</option><option value="wb">Wet bulb</option><option value="rh">Luftfuktighet</option><option value="ws">Vind</option><option value="gust">Vindkast</option></select></div><div class="chart" id="cmpChart"></div><div class="legend" id="cmpLegend"></div></div><div class="panel"><h2>Originale værmeldinger</h2><div class="row source-links"><a href="https://www.yr.no/" id="yrLink" rel="noopener" target="_blank">Yr ↗</a><a href="https://pent.no/" rel="noopener" target="_blank">Storm / Pent.no ↗</a><a href="https://www.skiinfo.no/ostlandet/kongsberg-funkelia/vaer" rel="noopener" target="_blank">Skiinfo ↗</a></div><details id="pentDetails"><summary>Vis Yr og Storm fra Pent.no</summary><div id="pentFrame"></div></details></div></section>
